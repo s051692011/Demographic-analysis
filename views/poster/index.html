@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>台灣人口變化｜Partitioned Poster</title>
+  <meta name="description" content="以 Segel & Heer (2010) Figure 8 的 Partitioned Poster 概念，呈現台灣 2024–2025 各縣市人口變化。" />
+  <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="../../assets/theme.css"><link rel="stylesheet" href="theme-view.css"></head>
+<body>
+  <header class="poster-header">
+    <div>
+      <p class="eyebrow">NARRATIVE VISUALIZATION · PARTITIONED POSTER</p>
+      <h1>台灣人口變化的四個視角</h1>
+      <p class="subtitle">2024 年底 → 2025 年底｜同一份資料拆成多個區塊，讓讀者同時比較「比例、實際人數與人口規模」。</p>
+    </div>
+    <div class="header-controls">
+      <label for="countySelect">聚焦縣市</label>
+      <select id="countySelect">
+        <option value="">全部縣市</option>
+      </select>
+      <button id="resetBtn" type="button">清除聚焦</button>
+    </div>
+  </header>
+
+  <main class="poster-grid">
+    <section class="panel panel-summary" aria-labelledby="summary-title">
+      <div class="panel-head">
+        <span class="panel-index">01</span>
+        <div>
+          <p class="panel-kicker">OVERVIEW</p>
+          <h2 id="summary-title">全國概況</h2>
+        </div>
+      </div>
+      <div class="summary-main">
+        <div>
+          <div class="big-number">23,299,132</div>
+          <div class="big-label">2025 年底全國人口</div>
+        </div>
+        <div class="change-block negative">
+          <strong>−101,088 人</strong>
+          <span>較 2024 年底約 −0.43%</span>
+        </div>
+      </div>
+      <div class="summary-cards">
+        <div class="mini-card"><strong>4</strong><span>人口增加縣市</span></div>
+        <div class="mini-card"><strong>18</strong><span>人口減少縣市</span></div>
+        <div class="mini-card"><strong>桃園市</strong><span>比例成長最高 +0.70%</span></div>
+        <div class="mini-card"><strong>金門縣</strong><span>比例降幅最大 −2.99%</span></div>
+      </div>
+      <div id="focusSummary" class="focus-summary">將滑鼠移到任一圖表的縣市，或從右上角選擇縣市，可在此查看摘要。</div>
+    </section>
+
+    <section class="panel panel-rate" aria-labelledby="rate-title">
+      <div class="panel-head compact">
+        <span class="panel-index">02</span>
+        <div>
+          <p class="panel-kicker">FAIR COMPARISON</p>
+          <h2 id="rate-title">等比例年增減率</h2>
+        </div>
+      </div>
+      <p class="panel-note">以 2024 年人口為共同分母，避免人口基數不同造成誤判。</p>
+      <div id="rateChart" class="chart"></div>
+    </section>
+
+    <section class="panel panel-change" aria-labelledby="change-title">
+      <div class="panel-head compact">
+        <span class="panel-index">03</span>
+        <div>
+          <p class="panel-kicker">ABSOLUTE CHANGE</p>
+          <h2 id="change-title">實際增減人數</h2>
+        </div>
+      </div>
+      <p class="panel-note">「少最多人」和「比例降幅最大」不是同一件事。選定縣市若不在代表清單中，會自動加入此圖。</p>
+      <div id="changeChart" class="chart"></div>
+      <div class="callout-row">
+        <div><b>臺北市</b><span>−51,362 人，全台實際減少最多</span></div>
+        <div><b>桃園市</b><span>+16,458 人，全台實際增加最多</span></div>
+      </div>
+    </section>
+
+    <section class="panel panel-scatter" aria-labelledby="scatter-title">
+      <div class="panel-head compact">
+        <span class="panel-index">04</span>
+        <div>
+          <p class="panel-kicker">SCALE VS. RATE</p>
+          <h2 id="scatter-title">人口規模 × 變化率</h2>
+        </div>
+      </div>
+      <p class="panel-note">每個點代表一個縣市；向右代表人口規模較大，向上代表成長較快。</p>
+      <div id="scatterChart" class="chart"></div>
+    </section>
+
+    <section class="panel panel-explain" aria-labelledby="explain-title">
+      <div class="panel-head compact">
+        <span class="panel-index">05</span>
+        <div>
+          <p class="panel-kicker">HOW TO READ</p>
+          <h2 id="explain-title">為什麼要分成多個區塊？</h2>
+        </div>
+      </div>
+      <div class="explain-grid">
+        <div><strong>比例</strong><p>回答「相對於原有人口，哪裡變化最快？」</p></div>
+        <div><strong>人數</strong><p>回答「實際多了或少了多少人？」</p></div>
+        <div><strong>規模</strong><p>協助理解大型城市與小型縣市的基數差異。</p></div>
+      </div>
+      <p class="poster-principle">Partitioned Poster 的重點不是固定閱讀順序，而是把同一主題切成多個可比較的小故事，讓讀者自行選擇觀看路徑。</p>
+    </section>
+  </main>
+
+  <footer class="poster-footer">
+    <div><strong>資料來源：</strong>內政部戶政司 2024、2025 年 12 月底人口統計。</div>
+    <div><strong>設計依據：</strong>Segel & Heer (2010), Figure 8 — Partitioned Poster。</div>
+    <div class="footer-links">
+      <a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858" target="_blank" rel="noopener">2024 官方分析</a>
+      <a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/26007114" target="_blank" rel="noopener">2025 官方分析</a>
+      <a href="https://www.ris.gov.tw/info-popudata/app/awFastDownload/toMain_panel" target="_blank" rel="noopener">人口統計快速下載</a>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/d3.v7.min.js"></script>
+  <script src="data/data.js"></script>
+  <script src="main.js"></script>
+<script src="../../assets/embed.js"></script></body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣人口變化｜Annotated Chart</title>
+  <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="../../assets/theme.css"><link rel="stylesheet" href="theme-view.css"></head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="eyebrow">FIGURE 8 · ANNOTATED CHART</div>
+      <h1>一張圖，看懂台灣各縣市人口變化</h1>
+      <p class="dek">同一份 2024 → 2025 年底人口資料，直接把關鍵差異標註在圖表上。預設採用「年增減率」做等比例比較，也可以切換到「實際增減人數」。</p>
+    </header>
+
+    <section class="controls" aria-label="圖表控制項">
+      <div class="control-group">
+        <span class="control-label">比較視角</span>
+        <div class="segmented" role="group" aria-label="比較視角">
+          <button class="view-btn active" data-view="rate">等比例年增減率</button>
+          <button class="view-btn" data-view="change">實際增減人數</button>
+        </div>
+      </div>
+      <div class="control-note" id="viewNote"></div>
+    </section>
+
+    <section class="chart-card">
+      <div class="chart-heading">
+        <div>
+          <div class="kicker" id="chartKicker">EQUAL-PROPORTION VIEW</div>
+          <h2 id="chartTitle">2025 年各縣市人口年增減率</h2>
+        </div>
+        <div class="legend"><span class="swatch up"></span>增加 <span class="swatch down"></span>減少</div>
+      </div>
+      <div id="chart" class="chart-wrap"></div>
+      <p class="interaction-hint">互動：將滑鼠移到長條上，可查看 2024、2025 人口、實際增減人數與年增減率。</p>
+    </section>
+
+    <section class="takeaway" aria-label="圖表重點">
+      <div class="takeaway-label">這張 Annotated Chart 想讓讀者直接看到</div>
+      <p id="takeawayText"></p>
+    </section>
+
+    <footer>
+      <div>
+        <strong>資料來源</strong><br>
+        內政部戶政司 2024、2025 年底人口統計資料。
+      </div>
+      <div class="source-links">
+        <a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858" target="_blank" rel="noopener">2024 年底官方分析</a>
+        <a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/26007114" target="_blank" rel="noopener">2025 年底官方分析</a>
+        <a href="https://www.ris.gov.tw/info-popudata/app/awFastDownload/toMain_panel" target="_blank" rel="noopener">人口統計快速下載</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/d3.v7.min.js"></script>
+  <script src="data/data.js"></script>
+  <script src="main.js"></script>
+<script src="../../assets/embed.js"></script></body>
+</html>

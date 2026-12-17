@@ -1,0 +1,15 @@
+
+/* Unified presentation theme — shared across all five independent views. */
+html { color-scheme:light; }
+body { background:#fff; color:#172b34; font-family:system-ui,"Microsoft JhengHei","Noto Sans TC",sans-serif; line-height:1.65; }
+h1,h2,h3,.brand,.stat-number,.big-number,.panel-index,.dek,.story-copy,.story-quote p,.method-copy,.mini-card strong,.explain-grid strong,.takeaway p {font-family:inherit;}
+h1 {font-size:clamp(28px,4vw,43px);line-height:1.22;letter-spacing:-.025em;font-weight:800;}
+h2 {font-size:clamp(21px,2.5vw,28px);line-height:1.35;font-weight:750;}
+.eyebrow,.kicker,.section-number,.panel-kicker,.brand {color:#17666b;letter-spacing:.10em;font-weight:750;}
+button,select {border-radius:8px;font-family:inherit;}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {outline:3px solid #17666b;outline-offset:2px;}
+.chart-card,.panel {border:1px solid #dce5e4;border-radius:12px;box-shadow:none;}
+a {color:#17666b;}
+.tooltip {background:#172b34;color:#fff;border-radius:8px;box-shadow:0 5px 18px #172b3426;}
+svg text {font-family:system-ui,"Microsoft JhengHei","Noto Sans TC",sans-serif;}
+@media(max-width:600px){h1{font-size:28px;}h2{font-size:21px;}}

@@ -1,0 +1,4 @@
+D3.js version 3.5.6 — Copyright (c) 2010-2015 Mike Bostock. BSD-3-Clause license.
+Project: https://github.com/d3/d3
+License: https://github.com/d3/d3/blob/v3.5.6/LICENSE
+Bundled locally for offline use.

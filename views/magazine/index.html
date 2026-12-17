@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>台灣人口變化｜Magazine Style Narrative Visualization</title>
+  <meta name="description" content="以 Segel & Heer (2010) Figure 8 的 Magazine Style 概念，呈現台灣 2024–2025 各縣市人口變化。" />
+  <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="../../assets/theme.css"><link rel="stylesheet" href="theme-view.css"></head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">DATA STORY</div>
+      <div class="issue">Narrative Visualization · Magazine Style</div>
+    </div>
+  </header>
+
+  <main>
+    <article class="feature">
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">TAIWAN · POPULATION · 2024 → 2025</p>
+          <h1>台灣人口變化：<br><span>哪些縣市仍在成長？</span></h1>
+          <p class="dek">用同一個分母比較 22 個縣市的年人口增減率，讓「人口規模」與「變化速度」不再混在一起。</p>
+          <div class="byline">資料來源：內政部戶政司人口統計季刊｜視覺敘事：Magazine Style</div>
+        </div>
+        <aside class="hero-stat" aria-label="全國人口變化摘要">
+          <div class="stat-label">2025 年底全國人口</div>
+          <div class="stat-number">23,299,132</div>
+          <div class="stat-change negative">−101,088 人</div>
+          <div class="stat-note">較 2024 年底約 −0.43%</div>
+        </aside>
+      </section>
+
+      <div class="rule"></div>
+
+      <section class="story-grid">
+        <div class="story-copy dropcap">
+          <p>2025 年底，台灣戶籍人口為 23,299,132 人，比 2024 年底少了 101,088 人。單看全國總數，很容易得到「人口持續下降」的印象；但把資料拆到縣市層級後，變化並不一致。</p>
+          <p>為了讓不同人口規模的縣市能公平比較，本頁以 <strong>2024 年底人口作為分母</strong>，計算 2025 年底相對於前一年的年增減率。這樣能避免人口多的大城市只因基數大，就在「增減人數」上看起來特別突出。</p>
+        </div>
+        <div class="story-quote">
+          <p>「全國下降」不是每個縣市都下降。</p>
+          <span>2025 年仍有桃園、新竹縣、臺中、宜蘭呈現正成長。</span>
+        </div>
+      </section>
+
+      <section class="chart-section" aria-labelledby="chart-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-number">01 · THE CHART</p>
+            <h2 id="chart-title">各縣市人口變化：等比例與實際人數</h2>
+            <p class="section-subtitle">2024 年底 → 2025 年底；預設以 2024 年人口為分母做等比例比較。</p>
+            <p class="fair-note"><strong>等比例比較：</strong>長條預設顯示年增減率；右側同時列出實際增減人數，避免只看百分比或只看人數造成誤解。</p>
+          </div>
+          <div class="controls" role="group" aria-label="圖表控制">
+            <label>
+              <span>比較指標</span>
+              <select id="metricSelect">
+                <option value="rate">年增減率（等比例）</option>
+                <option value="change">實際增減人數</option>
+              </select>
+            </label>
+            <label>
+              <span>顯示</span>
+              <select id="filterSelect">
+                <option value="all">全部縣市</option>
+                <option value="positive">只看成長</option>
+                <option value="negative">只看減少</option>
+              </select>
+            </label>
+            <label>
+              <span>排序</span>
+              <select id="sortSelect">
+                <option value="rate">依等比例增減率</option>
+                <option value="change">依實際增減人數</option>
+                <option value="population">依 2025 人口</option>
+                <option value="name">依縣市名稱</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div id="barChart" class="chart" aria-label="各縣市人口年增減率水平長條圖"></div>
+          <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+        </div>
+        <p id="metricHint" class="chart-note">目前以「年增減率」作為長條尺度，讓不同人口規模的縣市能等比例比較；右側同時顯示實際增減人數。滑鼠移到長條上可查看完整資料。</p>
+      </section>
+
+      <section class="insights-grid">
+        <div class="insight lead-insight">
+          <p class="section-number">02 · WHAT STANDS OUT</p>
+          <h2>成長集中在少數縣市</h2>
+          <p>桃園市的年增幅約 <strong>+0.70%</strong>，在 22 縣市中最高；新竹縣約 <strong>+0.44%</strong>，臺中市約 <strong>+0.27%</strong>。宜蘭縣則僅小幅增加。</p>
+        </div>
+        <div class="insight">
+          <h3>臺北市：實際減少人數最多</h3>
+          <p>2025 年底比前一年少 <strong>51,362 人</strong>，年減幅約 <strong>−2.06%</strong>。但若改用「等比例」比較，降幅最大的其實是金門縣，而不是臺北市。</p>
+        </div>
+        <div class="insight">
+          <h3>金門、連江：等比例降幅更大</h3>
+          <p>金門縣約 <strong>−2.99%</strong>、連江縣約 <strong>−2.36%</strong>。實際減少人數分別只有 4,288 人與 329 人，但除以原有人口後，變化幅度比臺北市更大。</p>
+        </div>
+      </section>
+
+      <section class="method-grid">
+        <div>
+          <p class="section-number">03 · HOW TO READ IT</p>
+          <h2>為什麼用「年增減率」？</h2>
+        </div>
+        <div class="formula-box">
+          <div class="formula">(2025 年底人口 − 2024 年底人口) ÷ 2024 年底人口 × 100%</div>
+          <p>同一分母基準讓大型城市與小型縣市可以放在同一張圖上比較「變化速度」。</p>
+        </div>
+        <div class="method-copy">
+          <p>這個視覺化並不是要用單一指標解釋人口變化的原因，而是先把「哪裡增加、哪裡減少、幅度多大」說清楚。若要進一步解釋原因，還需要出生、死亡、遷徙、年齡結構等資料。</p>
+        </div>
+      </section>
+
+      <footer class="source-footer">
+        <div>
+          <strong>資料來源</strong><br>
+          內政部戶政司《人口統計季刊》：2024、2025 年各月月底人口數按縣市分，使用 12 月底數值。
+        </div>
+        <div>
+          <strong>設計依據</strong><br>
+          Segel & Heer (2010), <em>Narrative Visualization: Telling Stories with Data</em>, Figure 8 — Magazine Style。
+        </div>
+        <div class="source-links">
+          <a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/25010858" target="_blank" rel="noopener">2024 年底官方分析</a>
+          <a href="https://www.ris.gov.tw/info-liferay/app/channel/newsDetail/26007114" target="_blank" rel="noopener">2025 年底官方分析</a>
+          <a href="https://www.ris.gov.tw/info-popudata/app/awFastDownload/toMain_panel" target="_blank" rel="noopener">人口統計快速下載</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script src="../../assets/d3.v7.min.js"></script>
+  <script src="data/data.js"></script>
+  <script src="main.js"></script>
+<script src="../../assets/embed.js"></script></body>
+</html>

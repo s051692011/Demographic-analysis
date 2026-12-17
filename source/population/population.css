@@ -1,0 +1,114 @@
+/*
+ * 人口視覺化（View 0、4、5）的樣式。
+ * 全部包在 .pop-view 底下、變數用 --pop- 開頭，整合到別的專案時不會影響外面的頁面，
+ * 外面頁面的全域樣式也不太會影響這裡（字型、顏色、box-sizing 都在這裡重設）。
+ * 增加 = 深綠、減少 = 深紅（見 constants.js）。
+ */
+.pop-view {
+  --pop-ink: #222222;
+  --pop-muted: #6b6b6b;
+  --pop-line: #e5e5e5;
+  --pop-red: #a3221f;
+  color: var(--pop-ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.6;
+}
+.pop-view,
+.pop-view * { box-sizing: border-box; }
+.pop-view svg text { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+
+.pop-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin: 0 0.3rem 0 0.8rem;
+  vertical-align: -1px;
+}
+.pop-key:first-child { margin-left: 0; }
+
+/* ---------- View 0：資料參考長條圖 ---------- */
+.pop-bars .pop-chart-wrap { overflow-x: auto; }
+.pop-bars svg { display: block; width: 100%; height: auto; }
+.pop-bars .pop-grid { stroke: #f0f0f0; }
+.pop-bars .pop-zero { stroke: #999; stroke-width: 1; }
+.pop-bars .pop-sep { stroke: #cfcfcf; }
+.pop-bars .pop-tick { font-size: 11px; fill: var(--pop-muted); }
+.pop-bars .pop-axis-title { font-size: 12px; fill: var(--pop-muted); }
+.pop-bars .pop-head { font-size: 12px; fill: var(--pop-ink); }
+.pop-bars .pop-name { font-size: 13px; fill: var(--pop-ink); }
+.pop-bars .pop-name.pop-total,
+.pop-bars .pop-val.pop-total { font-weight: 700; font-size: 14px; }
+.pop-bars .pop-val { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.pop-bars .pop-note { font-size: 13px; font-weight: 700; }
+.pop-bars .pop-legend { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--pop-muted); }
+.pop-bars .pop-legend .pop-hint { margin-left: 1rem; }
+
+/* ---------- View 4：流程圖 ---------- */
+.pop-flow svg { display: block; width: 100%; height: auto; }
+.pop-flow .pop-f-arrow { fill: none; stroke-width: 2.2; }
+.pop-flow .pop-f-label { font-size: 17px; font-weight: 700; }
+.pop-flow .pop-f-sub { font-size: 13px; fill: var(--pop-muted); }
+.pop-flow .pop-f-flow { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pop-flow .pop-f-terminal rect { fill: #fff; stroke: var(--pop-ink); stroke-width: 2; }
+.pop-flow .pop-f-terminal .pop-t-year { font-size: 13px; fill: var(--pop-muted); }
+.pop-flow .pop-f-terminal .pop-t-num { font-size: 17px; font-weight: 700; fill: var(--pop-ink); font-variant-numeric: tabular-nums; }
+.pop-flow .pop-f-terminal .pop-t-change { font-size: 15px; font-weight: 700; fill: var(--pop-red); }
+.pop-flow .pop-f-diamond path { fill: #fff; stroke: var(--pop-ink); stroke-width: 2; }
+.pop-flow .pop-f-diamond .pop-d-q { font-size: 17px; font-weight: 700; fill: var(--pop-ink); }
+.pop-flow .pop-f-box .pop-frame { fill: #fff; stroke-width: 2; }
+.pop-flow .pop-f-box .pop-b-title { font-size: 16px; font-weight: 700; }
+.pop-flow .pop-f-box .pop-b-name { font-size: 14px; fill: var(--pop-ink); }
+.pop-flow .pop-f-box .pop-b-name.pop-group { fill: var(--pop-muted); }
+.pop-flow .pop-f-box .pop-b-val { font-size: 13px; fill: var(--pop-muted); font-variant-numeric: tabular-nums; }
+.pop-flow .pop-f-box .pop-b-rule { stroke: var(--pop-line); }
+.pop-flow .pop-f-box .pop-b-total { font-size: 13px; font-weight: 700; fill: var(--pop-ink); font-variant-numeric: tabular-nums; }
+
+/* ---------- View 5：四格漫畫（2 × 2，由左到右、由上到下讀） ---------- */
+.pop-comic .pop-comic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.pop-comic .pop-comic-panel {
+  margin: 0;
+  border: 1.5px solid var(--pop-ink);
+  padding: 0.9rem 1rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.pop-comic .pop-comic-panel svg { display: block; width: 100%; height: auto; margin: auto 0; }
+.pop-comic .pop-c-title { margin: 0; font-weight: 700; font-size: 1.1rem; }
+.pop-comic .pop-c-caption { margin: 0.15rem 0 0.6rem; color: var(--pop-muted); font-size: 0.92rem; }
+.pop-comic .pop-panel-num {
+  display: inline-block;
+  min-width: 1.4rem;
+  margin-right: 0.45rem;
+  padding: 0 0.3rem;
+  border-radius: 3px;
+  background: var(--pop-ink);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+  vertical-align: 2px;
+}
+.pop-comic .pop-c-name { font-size: 14px; fill: var(--pop-ink); }
+.pop-comic .pop-c-sub { font-size: 12px; fill: var(--pop-muted); }
+.pop-comic .pop-c-val { font-size: 11px; fill: var(--pop-ink); font-variant-numeric: tabular-nums; }
+.pop-comic .pop-c-val.pop-big { font-size: 16px; font-weight: 700; }
+.pop-comic .pop-c-sep { stroke: #cfcfcf; }
+.pop-comic .pop-c-zero { stroke: #999; }
+.pop-comic .pop-c-axis { font-size: 11px; fill: var(--pop-muted); }
+.pop-comic .pop-c-county { font-size: 10.5px; fill: #9a9a9a; }
+.pop-comic .pop-c-county.pop-on { fill: var(--pop-ink); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .pop-comic .pop-comic-grid { grid-template-columns: 1fr; }
+}
+
+/* Unified presentation theme. */
+.pop-view{--pop-ink:#172b34;--pop-muted:#586b73;--pop-line:#dce5e4;font-family:system-ui,"Microsoft JhengHei","Noto Sans TC",sans-serif;}
+.pop-view svg text{font-family:inherit;}
+.pop-bars .pop-grid{stroke:#e6edeb}.pop-bars .pop-zero,.pop-comic .pop-c-zero{stroke:#839693}.pop-bars .pop-sep,.pop-comic .pop-c-sep{stroke:#dce5e4}
+.pop-comic .pop-comic-panel{border:1px solid #dce5e4;border-radius:12px;padding:16px;background:#fff}.pop-comic .pop-panel-num{background:#17666b;border-radius:5px}.pop-comic .pop-c-title{font-size:19px}.pop-comic .pop-c-caption{color:#586b73}.pop-flow .pop-f-terminal rect,.pop-flow .pop-f-diamond path{fill:#f3f6f5;stroke:#17666b;}
