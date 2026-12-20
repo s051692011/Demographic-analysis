@@ -1,0 +1,48 @@
+/* V7 child-page theme. Plot surfaces and SVG marks intentionally keep V6 colors. */
+html{color-scheme:dark}
+:root{--ui-ink:#e8e6f5;--ui-muted:#b9b6cf;--ui-accent:#9de8ff;--ui-violet:#b5a0ff;--ui-line:#493b68;--ui-card:#171426;--ui-sub:#211b34;--ui-grad:linear-gradient(130deg,#20192f,#11101e);--ui-active:linear-gradient(120deg,#4338ca,#6d28d9);}
+body{color:var(--ui-ink);background:radial-gradient(ellipse at 6% 0%,#24153e 0%,transparent 37%),radial-gradient(ellipse at 100% 4%,#17233f 0%,transparent 32%),#0c0b15;}
+h1,h2,h3,.stat-number,.big-number,.frame-title,.panel-title,.stage-title{color:var(--ui-ink);}
+h1{letter-spacing:-.025em}
+h1 span,h1 em,.hero h1 em,.eyebrow,.kicker,.section-number,.panel-kicker,.brand,.panel-index,.step-badge,.stage-num,.takeaway-label,.frame-no,.dropcap p:first-child::first-letter{color:var(--ui-violet)}
+a,.footer-links a,.fair-note strong,.explain-grid strong,.story-guide-top strong,.blue{color:var(--ui-accent)}
+.subtitle,.dek,.lead,.issue,.byline,.stat-note,.stat-label,.section-subtitle,.fair-note,.story-quote span,.chart-note,.control-note,.control-label,.controls label,.panel-note,.panel-desc,.big-label,.mini-card span,.callout-row span,.explain-grid p,.source-footer,.poster-footer,footer,.meta,.muted,.toolbar label,.kpi .label,.detail-item .label,.hint,.foot,.inline-legend,.chart-caption,.node-panel p,.insight,.frame-text,.frame-state,.frame-lock,.story-count,.nav-center,.stage-lead,.year-box .year,.time-end,.status,.info-block .label,.legend,.interaction-hint,.player-footer{color:var(--ui-muted)}
+.positive{color:#ff8295}.negative,.negative strong{color:#81baff}.gold{color:#e0bdff}
+.masthead,.poster-header,.mast{border-color:var(--ui-line);background:linear-gradient(120deg,#171326,#262044 75%,#15213a);}
+.masthead,.poster-header{border-top:2px solid #a78bfa}
+.mast{padding-top:10px;border-radius:9px 9px 0 0}
+.brand-mark{color:#bcecff;background:#292041;border-color:#64528d;box-shadow:0 0 10px #a78bfa22;}
+.hero,.hero-grid{position:relative;}
+.hero h1,.hero-grid h1{position:relative;text-shadow:0 0 20px #9370ff25;}
+.rule,.divider{background:#41345f;border-color:#41345f}
+.section-heading,.insights-grid,.method-grid,.source-footer,.poster-footer,.foot,footer,.panel-head,.header-controls,.story-quote{border-color:var(--ui-line)}
+.story-quote{border-left-color:#a78bfa}
+.panel,.hero-stat,.chart-card,.takeaway,.story-frame,.screen{background:var(--ui-grad);border-color:var(--ui-line);box-shadow:0 6px 20px #0003}
+.hero-stat,.panel,.chart-card,.takeaway,.screen{border-radius:12px}
+.kpi,.detail-item,.mini-card,.focus-summary,.explain-grid>div,.poster-principle,.formula-box,.formula,.story-guide,.guide-conclusion,.notice,.stage-callout,.year-box,.playbar,.side-detail,.frame-note,.conclusion,.speech{background:var(--ui-sub);color:var(--ui-ink);border-color:#4a3c6a}
+.formula-box p,.guide-message{color:var(--ui-muted)}
+.story-guide,.notice,.guide-conclusion{border-left-color:#a78bfa}
+.speech{box-shadow:3px 3px 0 #090810}
+.speech:after{border-color:#211b34 transparent transparent transparent}
+.story-frame{box-shadow:4px 5px 0 #090810}
+.story-frame:before{background:linear-gradient(90deg,#4338ca,#a78bfa,#67e8f9)}
+.story-frame.active{border-color:#ab96ff;box-shadow:0 0 0 2px #59438e,0 0 18px #7c3aed25}
+.story-count strong,.onair{color:var(--ui-ink)}
+.pill{background:#2a2146;color:#c9c2ff;border-color:#554478}
+button,select,.btn,.toolbar select,.view-btn{color:var(--ui-ink);background:#221d35;border-color:#594679;accent-color:#a78bfa}
+select option{background:#201a32;color:var(--ui-ink)}
+button:not(:disabled):hover,select:hover,.btn:hover,.view-btn:hover{background:#302549;border-color:#b5a0ff;color:#fff}
+.btn.active,.btn.primary,.btn-group .btn.active,.view-btn.active{background:var(--ui-active);color:white;border-color:#a78bfa}
+.btn.primary:hover,.view-btn.active:hover{background:linear-gradient(120deg,#5448d1,#823be6)}
+.segmented,.btn-group{background:#151123;border-color:#594679}
+.view-btn{border-right-color:#594679}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.story-frame:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
+.progress{background:#38304d}.progress-fill{background:linear-gradient(90deg,#6950e1,#a78bfa,#67e8f9)}
+.slide-dot{background:#3b3255;border-color:#67578e}.slide-dot.active{background:#a78bfa;border-color:#d1c4ff}
+input[type=range]{accent-color:#a78bfa}
+.tooltip{background:#171326;color:#eeeaff;box-shadow:0 6px 22px #0006;border:1px solid #7966a9}
+/* Maintain a light plotting surface, including charts embedded in dark panels. */
+.chart:not(svg),.chart-wrap,.flow-scroll,.stage-plot,.screen-chart,.comic-scene{background:#fff;color:#172b34;border-color:#dce5e4;border-radius:8px;}
+svg.chart,svg.flow-svg,svg.story-svg,svg.film-svg{background:#fff;color:#172b34;border-radius:8px}
+.chart svg,.chart-wrap svg,.flow-scroll svg,.stage-plot svg,.screen-chart svg,.comic-scene svg{color:#172b34}
+.comic-scene{background:#f3f6f5}

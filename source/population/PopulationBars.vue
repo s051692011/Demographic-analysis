@@ -1,12 +1,14 @@
 <script setup>
-// View 0：資料參考長條圖（靜態）。
-// 每個縣市一列，長條一律從 0 基準線出發：增加往右（綠）、減少往左（紅）。
+// View 0：資料參考長條圖（可點選）。
+// 每個縣市一列，長條一律從 0 基準線出發：增加往右（紅）、減少往左（藍）。
 // 由上往下讀：增加的縣市在上，減少的由小到大，最後一列是全台淨增減。
 import { ref, onMounted } from "vue";
 import * as d3 from "d3";
 import data from "./population.json";
 import "./population.css";
-import { GREEN, RED, MUTED, INK, colorOf, signed, signedWan, fmt } from "./constants";
+import { signed, signedWan, fmt } from "./constants";
+const INCREASE = "#DC2626", DECREASE = "#2563EB";
+const colorOf = v => v >= 0 ? INCREASE : DECREASE;
 
 const svgEl = ref(null);
 
@@ -15,7 +17,7 @@ const ROW = 24;
 const M = { top: 46, right: 96, bottom: 40, left: 86 };
 
 function draw(d) {
-  // 每根長條都從 0 開始，0 的右邊只會是綠色、左邊只會是紅色
+  // 每根長條都從 0 開始，0 的右邊只會是紅色、左邊只會是藍色
   const rows = d.counties.map((c) => ({ ...c, start: 0, end: c.change }));
   const upEnd = rows.findIndex((r) => r.change < 0); // 第一個減少的縣市
   const total = { county: "全台合計", start: 0, end: d.total.change, change: d.total.change, isTotal: true };
@@ -112,8 +114,15 @@ function draw(d) {
     .attr("x", (r) => (r.isTotal ? x(0) - 6 : r.change >= 0 ? x(r.end) + 6 : x(r.end) - 6))
     .attr("y", ROW / 2 + 4)
     .attr("text-anchor", (r) => (r.change >= 0 ? "start" : "end"))
-    .attr("fill", (r) => (r.isTotal ? INK : MUTED))
+    .attr("fill", (r) => colorOf(r.change))
     .text((r) => signed(r.change));
+
+  // 點選列或長條時淡化原色，再次點選恢復。
+  let selected = null;
+  g.style("cursor", "pointer").on("click", function(event, r) {
+    selected = selected === r.county ? null : r.county;
+    g.attr("opacity", row => row.county === selected ? 0.45 : 1);
+  });
 
   // 合計列上方的分隔線
   svg
@@ -124,7 +133,7 @@ function draw(d) {
     .attr("y1", y(all.length - 1) - 1)
     .attr("y2", y(all.length - 1) - 1);
 
-  // 兩段的小計，寫在 0 線另一側的空白：綠色段寫在左邊、紅色段寫在右邊
+  // 兩段的小計，寫在 0 線另一側的空白：紅色段寫在左邊、藍色段寫在右邊
   const note = (i, color, side, lines) => {
     const nx = x(0) + (side === "left" ? -12 : 12);
     const t = svg
@@ -136,8 +145,8 @@ function draw(d) {
       .attr("fill", color);
     lines.forEach((l, k) => t.append("tspan").attr("x", nx).attr("dy", k ? 16 : 0).text(l));
   };
-  note(1, GREEN, "left", ["4 縣市增加", `合計 ${signed(d.total.up)}`]);
-  note(upEnd + 3, RED, "right", ["18 縣市減少", `合計 ${signed(d.total.down)}`]);
+  note(1, INCREASE, "left", ["4 縣市增加", `合計 ${signed(d.total.up)}`]);
+  note(upEnd + 3, DECREASE, "right", ["18 縣市減少", `合計 ${signed(d.total.down)}`]);
 }
 
 onMounted(() => draw(data));
@@ -147,8 +156,8 @@ onMounted(() => draw(data));
   <div class="pop-view pop-bars">
     <div class="pop-chart-wrap"><svg ref="svgEl" role="img" aria-label="22 縣市人口增減的長條圖"></svg></div>
     <p class="pop-legend">
-      <span class="pop-key" :style="{ background: GREEN }"></span>增加（往右）
-      <span class="pop-key" :style="{ background: RED }"></span>減少（往左）
+      <span class="pop-key" :style="{ background: INCREASE }"></span>紅色：增加（往右）
+      <span class="pop-key" :style="{ background: DECREASE }"></span>藍色：減少（往左）
       <span class="pop-hint">每根長條都從 0 基準線出發；最下面一列是全台合計 {{ fmt(data.total.p2024) }} → {{ fmt(data.total.p2025) }}。</span>
     </p>
   </div>

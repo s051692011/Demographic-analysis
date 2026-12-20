@@ -417,11 +417,11 @@ const onMounted = window.Vue.onMounted;
 const d3 = window.d3;
 const data = populationData;
 
-const GREEN = modules["constants.js"].GREEN;
-const RED = modules["constants.js"].RED;
+const INCREASE = "#DC2626";
+const DECREASE = "#2563EB";
 const MUTED = modules["constants.js"].MUTED;
 const INK = modules["constants.js"].INK;
-const colorOf = modules["constants.js"].colorOf;
+const colorOf = v => v >= 0 ? INCREASE : DECREASE;
 const signed = modules["constants.js"].signed;
 const signedWan = modules["constants.js"].signedWan;
 const fmt = modules["constants.js"].fmt;
@@ -433,15 +433,15 @@ exports.default = {
   __name: 'PopulationBars',
   setup(__props) {
 
-// View 0：資料參考長條圖（靜態）。
-// 每個縣市一列，長條一律從 0 基準線出發：增加往右（綠）、減少往左（紅）。
+// View 0：資料參考長條圖（可點選）。
+// 每個縣市一列，長條一律從 0 基準線出發：增加往右（紅）、減少往左（藍）。
 // 由上往下讀：增加的縣市在上，減少的由小到大，最後一列是全台淨增減。
 const svgEl = ref(null);
 
 const M = { top: 46, right: 96, bottom: 40, left: 86 };
 
 function draw(d) {
-  // 每根長條都從 0 開始，0 的右邊只會是綠色、左邊只會是紅色
+  // 每根長條都從 0 開始，0 的右邊只會是紅色、左邊只會是藍色
   const rows = d.counties.map((c) => ({ ...c, start: 0, end: c.change }));
   const upEnd = rows.findIndex((r) => r.change < 0); // 第一個減少的縣市
   const total = { county: "全台合計", start: 0, end: d.total.change, change: d.total.change, isTotal: true };
@@ -538,8 +538,15 @@ function draw(d) {
     .attr("x", (r) => (r.isTotal ? x(0) - 6 : r.change >= 0 ? x(r.end) + 6 : x(r.end) - 6))
     .attr("y", ROW / 2 + 4)
     .attr("text-anchor", (r) => (r.change >= 0 ? "start" : "end"))
-    .attr("fill", (r) => (r.isTotal ? INK : MUTED))
+    .attr("fill", (r) => colorOf(r.change))
     .text((r) => signed(r.change));
+
+  // 點選列或長條時淡化原色，再次點選恢復。
+  let selected = null;
+  g.style("cursor", "pointer").on("click", function(event, r) {
+    selected = selected === r.county ? null : r.county;
+    g.attr("opacity", row => row.county === selected ? 0.45 : 1);
+  });
 
   // 合計列上方的分隔線
   svg
@@ -550,7 +557,7 @@ function draw(d) {
     .attr("y1", y(all.length - 1) - 1)
     .attr("y2", y(all.length - 1) - 1);
 
-  // 兩段的小計，寫在 0 線另一側的空白：綠色段寫在左邊、紅色段寫在右邊
+  // 兩段的小計，寫在 0 線另一側的空白：紅色段寫在左邊、藍色段寫在右邊
   const note = (i, color, side, lines) => {
     const nx = x(0) + (side === "left" ? -12 : 12);
     const t = svg
@@ -562,8 +569,8 @@ function draw(d) {
       .attr("fill", color);
     lines.forEach((l, k) => t.append("tspan").attr("x", nx).attr("dy", k ? 16 : 0).text(l));
   };
-  note(1, GREEN, "left", ["4 縣市增加", `合計 ${signed(d.total.up)}`]);
-  note(upEnd + 3, RED, "right", ["18 縣市減少", `合計 ${signed(d.total.down)}`]);
+  note(1, INCREASE, "left", ["4 縣市增加", `合計 ${signed(d.total.up)}`]);
+  note(upEnd + 3, DECREASE, "right", ["18 縣市減少", `合計 ${signed(d.total.down)}`]);
 }
 
 onMounted(() => draw(data));
@@ -581,14 +588,14 @@ return (_ctx, _cache) => {
     _createElementVNode("p", _hoisted_3, [
       _createElementVNode("span", {
         class: "pop-key",
-        style: _normalizeStyle({ background: _unref(GREEN) })
+        style: _normalizeStyle({ background: _unref(INCREASE) })
       }, null, 4 /* STYLE */),
-      _cache[0] || (_cache[0] = _createTextVNode("增加（往右） ", -1 /* CACHED */)),
+      _cache[0] || (_cache[0] = _createTextVNode("紅色：增加（往右） ", -1 /* CACHED */)),
       _createElementVNode("span", {
         class: "pop-key",
-        style: _normalizeStyle({ background: _unref(RED) })
+        style: _normalizeStyle({ background: _unref(DECREASE) })
       }, null, 4 /* STYLE */),
-      _cache[1] || (_cache[1] = _createTextVNode("減少（往左） ", -1 /* CACHED */)),
+      _cache[1] || (_cache[1] = _createTextVNode("藍色：減少（往左） ", -1 /* CACHED */)),
       _createElementVNode("span", _hoisted_4, "每根長條都從 0 基準線出發；最下面一列是全台合計 " + _toDisplayString(_unref(fmt)(_unref(data).total.p2024)) + " → " + _toDisplayString(_unref(fmt)(_unref(data).total.p2025)) + "。", 1 /* TEXT */)
     ])
   ]))
