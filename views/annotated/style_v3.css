@@ -102,3 +102,5 @@ a { color:var(--accent); }
   footer { flex-direction:column; }
   .source-links { justify-content:flex-start; }
 }
+
+.muted-mark{opacity:1!important}.focused-mark{opacity:.5!important}.bar:hover,.dot:hover{opacity:.55!important}

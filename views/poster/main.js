@@ -76,7 +76,7 @@
     svg.append('g').attr('transform',`translate(${margin.left},0)`).call(d3.axisLeft(y).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('font-size',10);
     const bars = svg.append('g').selectAll('rect').data(sorted).join('rect').attr('class','bar')
       .attr('x',d=>x(Math.min(0,d.rate))).attr('y',d=>y(d.county)).attr('width',d=>Math.abs(x(d.rate)-x(0))).attr('height',y.bandwidth())
-      .attr('fill',d=>d.rate>=0?'#1b6e3a':'#a3221f');
+      .attr('fill',d=>d.rate>=0?'#dc2626':'#2563eb');
     attachEvents(bars);
     svg.append('g').selectAll('text').data(sorted.filter(d=>Math.abs(d.rate)>.15)).join('text').attr('class','value-label').attr('x',d=>d.rate<0?x(d.rate)-4:x(d.rate)+4).attr('y',d=>y(d.county)+y.bandwidth()/2+3).attr('text-anchor',d=>d.rate<0?'end':'start').text(d=>`${fmtPct(d.rate)}%`);
   }
@@ -105,7 +105,7 @@
     svg.append('g').attr('transform',`translate(0,${margin.top-10})`).call(d3.axisTop(x).ticks(5).tickFormat(d=>d3.format('~s')(d))).call(g=>g.select('.domain').remove());
     svg.append('g').attr('transform',`translate(${margin.left},0)`).call(d3.axisLeft(y).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('font-size',10);
     const bars=svg.append('g').selectAll('rect').data(chosen).join('rect').attr('class','bar')
-      .attr('x',d=>x(Math.min(0,d.change))).attr('y',d=>y(d.county)).attr('width',d=>Math.abs(x(d.change)-x(0))).attr('height',y.bandwidth()).attr('fill',d=>d.change>=0?'#1b6e3a':'#a3221f');
+      .attr('x',d=>x(Math.min(0,d.change))).attr('y',d=>y(d.county)).attr('width',d=>Math.abs(x(d.change)-x(0))).attr('height',y.bandwidth()).attr('fill',d=>d.change>=0?'#dc2626':'#2563eb');
     attachEvents(bars);
     svg.append('g').selectAll('text').data(chosen).join('text').attr('class','value-label').attr('x',d=>d.change<0?x(d.change)-4:x(d.change)+4).attr('y',d=>y(d.county)+y.bandwidth()/2+3).attr('text-anchor',d=>d.change<0?'end':'start').text(d=>`${d.change>0?'+':''}${fmtInt(d.change)}`);
   }
@@ -123,7 +123,7 @@
     svg.append('g').attr('transform',`translate(${margin.left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d=>`${d}%`)).call(g=>g.select('.domain').remove());
     svg.append('text').attr('x',(margin.left+width-margin.right)/2).attr('y',height-12).attr('text-anchor','middle').attr('class','axis-label').text('2025 年底人口（對數尺度）');
     svg.append('text').attr('transform','rotate(-90)').attr('x',-(margin.top+height-margin.bottom)/2).attr('y',16).attr('text-anchor','middle').attr('class','axis-label').text('年增減率 (%)');
-    const dots=svg.append('g').selectAll('circle').data(data).join('circle').attr('class','dot').attr('cx',d=>x(d.population_2025)).attr('cy',d=>y(d.rate)).attr('r',6).attr('fill',d=>d.rate>=0?'#1b6e3a':'#a3221f').attr('stroke','#ffffff').attr('stroke-width',2);
+    const dots=svg.append('g').selectAll('circle').data(data).join('circle').attr('class','dot').attr('cx',d=>x(d.population_2025)).attr('cy',d=>y(d.rate)).attr('r',6).attr('fill',d=>d.rate>=0?'#dc2626':'#2563eb').attr('stroke','#ffffff').attr('stroke-width',2);
     attachEvents(dots);
     const labels=data.filter(d=>['臺北市','桃園市','金門縣','連江縣'].includes(d.county));
     svg.append('g').selectAll('text').data(labels).join('text').attr('class','point-label').attr('x',d=>x(d.population_2025)+8).attr('y',d=>y(d.rate)-8).text(d=>d.county);

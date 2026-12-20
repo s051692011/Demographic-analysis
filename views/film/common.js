@@ -3,7 +3,7 @@
 var data=window.POPULATION_DATA.map(function(d){var a=+d.population_2024,b=+d.population_2025;return {county:d.county,p2024:a,p2025:b,change:b-a,rate:(b-a)/a*100};});
 var sum=function(key){return d3.sum(data,function(d){return d[key];});};
 var nfmt=d3.format(',d'),p2=d3.format('.2f');
-var U={data:data,total2024:sum('p2024'),total2025:sum('p2025'),totalChange:sum('change'),positive:data.filter(function(d){return d.change>0;}).length,negative:data.filter(function(d){return d.change<0;}).length,colors:{pos:'#1b6e3a',neg:'#a3221f',selected:'#946410',blue:'#17666b'},
+var U={data:data,total2024:sum('p2024'),total2025:sum('p2025'),totalChange:sum('change'),positive:data.filter(function(d){return d.change>0;}).length,negative:data.filter(function(d){return d.change<0;}).length,colors:{pos:'#dc2626',neg:'#2563eb',selectedPos:'#ee9393',selectedNeg:'#93b4f5',blue:'#17666b'},
 num:function(n){return nfmt(Math.round(n));},signed:function(n){return (n>0?'+':n<0?'−':'')+nfmt(Math.abs(Math.round(n)));},pct:function(n){return (n>0?'+':n<0?'−':'')+p2(Math.abs(n))+'%';},
 find:function(name){return data.filter(function(d){return d.county===name;})[0]||data[0];},
 fillSelect:function(selector,selected){var s=d3.select(selector);s.selectAll('option').data(data).enter().append('option').attr('value',function(d){return d.county;}).text(function(d){return d.county;});s.property('value',selected||'臺北市');},
@@ -20,8 +20,8 @@ svg.append('line').attr('class','zero').attr('x1',x0).attr('x2',x0).attr('y1',to
 var axis=d3.svg.axis().scale(x).orient('bottom').ticks(6).tickFormat(key==='rate'?function(d){return d.toFixed(1)+'%';}:d3.format('s'));
 svg.append('g').attr('class','axis').attr('transform','translate(0,'+(H-bottom+6)+')').call(axis);
 var g=svg.selectAll('.item').data(all,function(d){return d.county;}).enter().append('g').attr('class','item').attr('transform',function(d){return 'translate(0,'+y(d.county)+')';});
-g.append('text').attr('x',left-10).attr('y',y.rangeBand()/2+4).attr('text-anchor','end').attr('fill',function(d){return d.county===opt.highlight?'#946410':'#172b34';}).attr('font-size',12).text(function(d){return d.county;});
-g.append('rect').attr('class','bar').attr('x',function(d){return Math.min(x0,x(d[key]));}).attr('y',1).attr('width',function(d){return Math.max(1,Math.abs(x(d[key])-x0));}).attr('height',Math.max(5,y.rangeBand()-2)).attr('rx',3).attr('fill',function(d){return d.county===opt.highlight?U.colors.selected:d.change>=0?U.colors.pos:U.colors.neg;}).on('mouseover',U.showTip).on('mousemove',function(){U.moveTip(d3.event);}).on('mouseout',U.hideTip).on('click',function(d){if(opt.onClick)opt.onClick(d);});
+g.append('text').attr('x',left-10).attr('y',y.rangeBand()/2+4).attr('text-anchor','end').attr('fill',function(d){return '#172b34';}).attr('font-size',12).text(function(d){return d.county;});
+g.append('rect').attr('class','bar').attr('x',function(d){return Math.min(x0,x(d[key]));}).attr('y',1).attr('width',function(d){return Math.max(1,Math.abs(x(d[key])-x0));}).attr('height',Math.max(5,y.rangeBand()-2)).attr('rx',3).attr('fill',function(d){return d.county===opt.highlight?(d.change>=0?U.colors.selectedPos:U.colors.selectedNeg):d.change>=0?U.colors.pos:U.colors.neg;}).on('mouseover',U.showTip).on('mousemove',function(){U.moveTip(d3.event);}).on('mouseout',U.hideTip).on('click',function(d){if(opt.onClick)opt.onClick(d);});
 g.append('text').attr('x',function(d){return d[key]<0?Math.min(x0,x(d[key]))-7:Math.max(x0,x(d[key]))+7;}).attr('y',y.rangeBand()/2+4).attr('text-anchor',function(d){return d[key]<0?'end':'start';}).attr('font-size',11).attr('fill','#172b34').text(function(d){return key==='rate'?U.pct(d.rate):U.signed(d.change);});
 return all;}
 };window.VizUtils=U;})();

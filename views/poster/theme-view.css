@@ -1,1 +1,2 @@
  .poster-header{border-top:0;padding:26px 28px 20px}.poster-grid{padding:22px 28px}.panel-index{font-size:23px}.big-number{font-size:clamp(30px,4vw,50px)}.mini-card{border:1px solid #dce5e4;border-radius:8px;background:#f3f6f5}.focus-summary,.explain-grid>div,.poster-principle{border-radius:8px}.poster-footer{padding:20px 28px 30px}.chart text{fill:#172b34} @media(max-width:600px){.poster-header,.poster-grid,.poster-footer{padding-inline:14px}}
+.muted-mark{opacity:1!important}.focused-mark{opacity:.5!important}.bar:hover,.dot:hover{opacity:.55!important}

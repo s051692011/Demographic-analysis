@@ -1,0 +1,11 @@
+本版實際載入資料：使用者提供 data.zip；原始 data.js 與 population.csv 完整保留。
+change、rate 直接讀取資料欄位，未重新計算。
+以下為移植來源 v2 專案所列參考網址（本次未重新下載查核）：
+2024（民國113年）12月底人口：新北市政府主計處《全國人口概況》表四，原始統計來源內政部統計處：
+https://www.bas.ntpc.gov.tw/uploaddowndoc?dis=bas21&file=bas21%2F202501151902130.pdf&filedisplay=%E6%8F%90%E8%A6%81%E5%88%86%E6%9E%90.pdf&flag=doc
+2025（民國114年）12月底人口：新北市政府主計處《全國人口概況》表四，原始統計來源內政部統計處：
+https://www.bas.ntpc.gov.tw/uploaddowndoc?dis=bas21&file=bas21%2F202601161407020.pdf&filedisplay=%E6%8F%90%E8%A6%81%E5%88%86%E6%9E%90.pdf&flag=doc
+內政部戶政司官方年報文字核對：
+https://www.moi.gov.tw/News_Content.aspx?n=2&s=335870
+計算：change = population_2025 - population_2024；rate = change / population_2024 * 100。
+只有兩個實際觀測時點，動畫中間值不代表實際統計紀錄。

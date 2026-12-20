@@ -5,8 +5,8 @@
   --paper-2: #ffffff;
   --rule: #172b34;
   --accent: #17666b;
-  --positive: #1b6e3a;
-  --negative: #a3221f;
+  --positive: #dc2626;
+  --negative: #2563eb;
   --soft: #f3f6f5;
 }
 
@@ -255,3 +255,5 @@ a { color: var(--accent); text-underline-offset: 3px; }
   .controls, .chart-note { display: none; }
   .feature { max-width: none; }
 }
+
+.muted-mark{opacity:1!important}.focused-mark{opacity:.5!important}.bar:hover,.dot:hover{opacity:.55!important}

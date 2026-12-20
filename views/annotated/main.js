@@ -94,7 +94,7 @@
       .attr('y', d => y(d.county))
       .attr('width', d => Math.abs(x(view==='rate'?d.rate:d.change)-x(0)))
       .attr('height', y.bandwidth())
-      .attr('fill', d => d.rate >= 0 ? '#1b6e3a' : '#a3221f')
+      .attr('fill', d => d.rate >= 0 ? '#dc2626' : '#2563eb')
       .on('mousemove', (event,d) => {
         tooltip.style('opacity',1).style('left',`${event.clientX}px`).style('top',`${event.clientY}px`)
           .html(`<strong>${d.county}</strong><br>2024：${fmtInt(d.population_2024)} 人<br>2025：${fmtInt(d.population_2025)} 人<br>實際增減：${signedInt(d.change)} 人<br>年增減率：${signedRate(d.rate)}`);

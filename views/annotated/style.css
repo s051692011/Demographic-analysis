@@ -4,8 +4,8 @@
   --ink: #172b34;
   --muted: #586b73;
   --rule: #dce5e4;
-  --up: #1b6e3a;
-  --down: #a3221f;
+  --up: #dc2626;
+  --down: #2563eb;
   --accent: #17666b;
   --soft: #f3f6f5;
   --highlight: #edf5f3;
@@ -74,3 +74,5 @@ a { color: var(--accent); }
 }
 
 .annotation-band-rule { stroke:#dce5e4; stroke-width:1; stroke-dasharray:4 5; }
+
+.muted-mark{opacity:1!important}.focused-mark{opacity:.5!important}.bar:hover,.dot:hover{opacity:.55!important}

@@ -4,10 +4,10 @@
   --ink:#172b34;
   --muted:#586b73;
   --line:#dce5e4;
-  --green:#1b6e3a;
-  --green-soft:#79a68a;
-  --red:#a3221f;
-  --red-soft:#ca8b87;
+  --green:#dc2626;
+  --green-soft:#ee9393;
+  --red:#2563eb;
+  --red-soft:#93b4f5;
   --accent:#17666b;
   --focus:#946410;
 }
@@ -46,3 +46,5 @@ h2{margin:0;font-family:"Noto Serif TC",serif;font-size:1.65rem;line-height:1.2}
 .axis-label{font-size:11px}.value-label{font-size:10px;font-weight:700}.point-label{font-size:10px;font-weight:700}
 @media(max-width:900px){.poster-header{align-items:stretch;flex-direction:column}.header-controls{width:100%;max-width:360px}.poster-grid{grid-template-columns:1fr}.panel-summary,.panel-explain{grid-column:auto}.summary-main{align-items:flex-start;flex-direction:column}.change-block{text-align:left}.summary-cards{grid-template-columns:1fr 1fr}.poster-footer{grid-template-columns:1fr}.panel-note{margin-left:0}}
 @media(max-width:560px){.poster-header{padding:25px 18px 18px}.poster-grid{padding:16px 12px}.panel{padding:16px 12px}.summary-cards,.callout-row,.explain-grid{grid-template-columns:1fr}h1{font-size:2.2rem}}
+
+.muted-mark{opacity:1!important}.focused-mark{opacity:.5!important}.bar:hover,.dot:hover{opacity:.55!important}

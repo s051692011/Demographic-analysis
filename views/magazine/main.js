@@ -111,7 +111,9 @@
         return Math.abs(x(v)-x(0));
       })
       .attr('height', y.bandwidth())
-      .attr('fill', d => d.rate >= 0 ? '#1b6e3a' : '#a3221f')
+      .attr('fill', d => (isRate ? d.rate : d.change) >= 0 ? '#dc2626' : '#2563eb')
+      .style('fill', d => (isRate ? d.rate : d.change) >= 0 ? '#dc2626' : '#2563eb')
+      .on('click', function(){const selected=d3.select(this).classed('focused-mark');svg.selectAll('.bar').classed('focused-mark',false);d3.select(this).classed('focused-mark',!selected);})
       .on('mousemove', (event,d) => {
         tooltip
           .style('opacity',1)
